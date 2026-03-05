@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cuddo | Contact</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    <img src="logo.png" alt="Cuddo Logo" class="logo-img">
+  </a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="active" style="border-bottom: 2px solid #333; color: #333;">Contact</a>
+  </nav>
+<div class="nav-icons">
+    <span onclick="toggleSearch()" style="cursor: pointer;">🔍</span>
+    <a href="wishlist.html" style="text-decoration: none; color: inherit;">❤️</a>
+    <a href="cart.html">🛒</a>
+<a href="account.html" style="text-decoration: none; color: inherit;">👤</a>
+  </div>
+  <div id="searchBar" class="search-bar-container">
+  <input type="text" id="searchInput" placeholder="Search for cuddles (e.g. Teddy, Fox)..." onkeyup="handleSearchKey(event)">
+  <button onclick="executeSearch()">Search</button>
+</div>
+</header>
+
+<div class="contact-hero">
+  <h1>Get In Touch with <span style="color: #eb5e28;">Cuddo</span></h1>
+  <p>We'd love to hear from you</p>
+</div>
+
+<div class="contact-wrapper">
+  
+<div class="contact-left">
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" id="contact-name" class="form-control" placeholder="your name">
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="contact-email" class="form-control" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea id="contact-message" class="form-control" placeholder="tell us what's on your mind..."></textarea>
+    </div>
+    <button class="btn" onclick="sendMessage()" style="background: #eb5e28; color: white; padding: 12px 30px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Send Message</button>
+  </div>
+  <div class="contact-right">
+    <div class="contact-info-card">
+      <div class="info-item">
+        <span>✉️</span>
+        <div>
+          <p>Email</p>
+          <p>hello@cuddo.com</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <span>📞</span>
+        <div>
+          <p>Phone</p>
+          <p>+91 98765 43257</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <span>📍</span>
+        <div>
+          <p>Address</p>
+          <p>#15 Yarn lane,Craft quarter, Bangalore 560078</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="contact-image">
+      <img src="cuddocontact1 1.png" alt="Cuddo Teddy Contact">
+    </div>
+  </div>
+
+</div>
+
+<div style="background-color: #fcece5; height: 20px; width: 100%;"></div>
+
+<footer>
+  <div class="footer-col">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Cuddo Logo" class="logo-img">
+    </a>
+    <p style="margin-top: 10px; font-size: 11px;">Handmade woollen toys crafted with love,<br>bringing warmth and joy to every little heart.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Quick Links</h4>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-col">
+    <h4>Support</h4>
+    <a href="#">Shipping info</a>
+    <a href="#">Return & Exchange</a>
+    <a href="#">FAQs</a>
+    <a href="#">Size guide</a>
+  </div>
+  <div class="footer-col">
+    <h4>Stay cozy</h4>
+    <p>Subscribe for cuddles and updates</p>
+    <div class="newsletter-form">
+      <input type="email" id="newsletter-email" placeholder="Your Email">
+      <button onclick="subscribeNewsletter()" style="border-radius: 5px; background: #eb5e28; color: white; border: none; padding: 8px 15px; cursor: pointer;">Join</button>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

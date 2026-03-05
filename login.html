@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cuddo | Welcome</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body class="login-page-body" onload="loadLoginSettings()">
+
+<header style="justify-content: center; background: transparent; box-shadow: none; border-bottom: none; padding-top: 30px;">
+  <div class="logo">
+    <img src="logo.png" alt="Cuddo Logo" class="logo-img">
+  </div>
+</header>
+
+<div class="login-wrapper">
+  
+  <div class="login-image">
+    <img src="mainteddy.png" alt="Cuddo Teddy">
+  </div>
+  
+  <div class="login-form-container">
+    <div class="brand" style="text-align: left;">
+      <img src="logo.png" alt="Cuddo Logo" class="logo-img" style="margin-bottom: 15px;">
+    </div>
+
+    <div id="login-view">
+      <h2 style="font-size: 18px; font-family: 'Nunito', sans-serif; font-weight: 800; margin-bottom: 5px; text-transform: uppercase;">Welcome Back</h2>
+      <p style="font-size: 13px; font-weight: 600; margin-bottom: 30px; font-family: 'Fraunces', serif; font-style: italic;">Sign in to continue the cuddle journey</p>
+      
+      <div class="form-group">
+        <label style="font-size: 12px; font-weight: 800; margin-bottom: 5px; display: block;">Email</label>
+        <input type="email" id="login-email" class="form-control" placeholder="Enter your email" style="background: transparent;">
+      </div>
+      
+      <div class="form-group">
+        <label style="font-size: 12px; font-weight: 800; margin-bottom: 5px; display: block;">Password</label>
+        <input type="password" id="login-password" class="form-control" placeholder="Enter your password" style="background: transparent;">
+      </div>
+      
+      <div class="remember-forgot" style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; margin-bottom: 30px; margin-top: 10px;">
+        <label><input type="checkbox" id="remember-me-checkbox" style="accent-color: var(--primary-orange);"> Remember me</label>
+        <a href="#" onclick="forgotPassword(); return false;" style="color: var(--text-dark); text-decoration: none;">Forgot Password</a>
+      </div>
+      
+      <button onclick="login()" style="width: 150px; padding: 10px; background: white; border: none; font-weight: 800; border-radius: 5px; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.05); display: block; margin: 0 auto 20px;">Log In</button>
+      
+      <p style="text-align: center; font-size: 12px;">Don't have an account? <a href="#" onclick="toggleAuthView('signup')" style="font-weight: 800; color: var(--text-dark); text-decoration: none;">Create Account</a></p>
+    </div>
+
+    <div id="signup-view" style="display: none;">
+      <h2 style="font-size: 18px; font-family: 'Nunito', sans-serif; font-weight: 800; margin-bottom: 5px; text-transform: uppercase;">New Here?</h2>
+      <p style="font-size: 13px; font-weight: 600; margin-bottom: 30px; font-family: 'Fraunces', serif; font-style: italic;">Create an account to join the family</p>
+      
+      <div class="form-group">
+        <label style="font-size: 12px; font-weight: 800; margin-bottom: 5px; display: block;">Name</label>
+        <input type="text" id="signup-name" class="form-control" placeholder="Enter your full name" style="background: transparent;">
+      </div>
+
+      <div class="form-group">
+        <label style="font-size: 12px; font-weight: 800; margin-bottom: 5px; display: block;">Email</label>
+        <input type="email" id="signup-email" class="form-control" placeholder="Enter a valid email" style="background: transparent;">
+      </div>
+      
+      <div class="form-group">
+        <label style="font-size: 12px; font-weight: 800; margin-bottom: 5px; display: block;">Password</label>
+        <input type="password" id="signup-password" class="form-control" placeholder="Create a strong password" style="margin-bottom: 30px; background: transparent;">
+      </div>
+      
+      <button onclick="signUp()" style="width: 150px; padding: 10px; background: var(--primary-orange); color: white; border: none; font-weight: 800; border-radius: 5px; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.05); display: block; margin: 0 auto 20px;">Sign Up</button>
+      
+      <p style="text-align: center; font-size: 12px;">Already have an account? <a href="#" onclick="toggleAuthView('login')" style="font-weight: 800; color: var(--text-dark); text-decoration: none;">Log In</a></p>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

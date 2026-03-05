@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cuddo | My Account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadAccountData()">
+
+<header>
+  <a href="index.html" class="logo">
+    <img src="logo.png" alt="Cuddo Logo" class="logo-img">
+  </a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="nav-icons">
+    <span onclick="toggleSearch()" style="cursor: pointer;">🔍</span>
+    <a href="wishlist.html" style="text-decoration: none; color: inherit;">❤️</a>
+    <a href="cart.html" style="text-decoration: none; color: inherit;">🛒</a>
+    <a href="account.html" style="text-decoration: none; color: inherit; font-weight: bold;">👤</a>
+  </div>
+</header>
+
+<div id="searchBar" class="search-bar-container">
+  <input type="text" id="searchInput" placeholder="Search for cuddles (e.g. Teddy, Fox)..." onkeyup="handleSearchKey(event)">
+  <button onclick="executeSearch()">Search</button>
+</div>
+
+<div class="account-container">
+  <div class="account-header">
+    <h2 style="font-family: 'Fraunces', serif; font-size: 32px;">My <span style="color: var(--primary-orange);">Account</span></h2>
+  </div>
+
+  <div class="account-layout">
+    
+    <aside class="account-sidebar">
+      <div class="profile-card">
+        <span style="font-size: 40px;">👤</span>
+        <h3 id="profile-name">Loading...</h3>
+        <p id="profile-email" style="margin-bottom: 15px;">Loading...</p>
+        <button class="edit-btn" onclick="switchAccountTab('edit-profile-view')">✏️ Edit Profile</button>
+      </div>
+      
+      <div class="account-nav">
+        <a href="#" onclick="switchAccountTab('dashboard-view')" class="active" style="background: var(--card-bg); color: var(--primary-orange); border-left: 3px solid var(--primary-orange);"><span>👤</span> Dashboard</a>
+        <a href="#" onclick="switchAccountTab('orders-view')"><span>📦</span> My Orders</a>
+        <a href="wishlist.html"><span>❤️</span> Wishlist</a>
+        <a href="#" onclick="switchAccountTab('address-view')"><span>📍</span> Saved Address</a>
+        <a href="#" onclick="switchAccountTab('settings-view')"><span>⚙️</span> Settings</a>
+        <a href="#" onclick="logout()"><span>🚪</span> Logout</a>
+      </div>
+    </aside>
+
+    <div class="account-content">
+      
+      <div id="dashboard-view" class="account-section active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span style="font-size: 24px;">📦</span>
+            <h3 id="total-orders-stat">0</h3>
+            <p>Total orders</p>
+          </div>
+          <div class="stat-card">
+            <span style="font-size: 24px;">❤️</span>
+            <h3 id="wishlist-stat-count">0</h3>
+            <p>Wishlist items</p>
+          </div>
+          <div class="stat-card">
+            <span style="font-size: 24px;">⭐</span>
+            <h3 id="reward-points-stat">0</h3>
+            <p>Rewards points</p>
+          </div>
+        </div>
+
+        <div class="recent-orders">
+          <h3 style="font-family: 'Fraunces', serif; margin-bottom: 20px; font-size: 22px;">Recent Orders</h3>
+          <div id="recent-orders-list"></div>
+        </div>
+      </div>
+
+      <div id="edit-profile-view" class="account-section">
+        <h3 style="font-family: 'Fraunces', serif; margin-bottom: 20px; font-size: 22px;">Edit Profile</h3>
+        <div class="account-form-card">
+          <div class="form-group">
+            <label style="font-weight: bold; font-size: 13px;">Full Name</label>
+            <input type="text" id="edit-name" class="form-control" placeholder="Your name">
+          </div>
+          <div class="form-group" style="margin-bottom: 25px;">
+            <label style="font-weight: bold; font-size: 13px;">New Password (leave blank to keep current)</label>
+            <input type="password" id="edit-password" class="form-control" placeholder="Enter new password">
+          </div>
+          <button class="btn" onclick="saveProfile()">Save Changes</button>
+        </div>
+      </div>
+
+      <div id="address-view" class="account-section">
+        <h3 style="font-family: 'Fraunces', serif; margin-bottom: 20px; font-size: 22px;">Saved Address</h3>
+        <div class="account-form-card address-grid">
+          <div class="form-group full-width">
+            <label style="font-weight: bold; font-size: 13px;">Street Address</label>
+            <textarea id="addr-street" class="form-control" rows="2" placeholder="House/Flat No., Street Name"></textarea>
+          </div>
+          <div class="form-group">
+            <label style="font-weight: bold; font-size: 13px;">City</label>
+            <input type="text" id="addr-city" class="form-control" placeholder="e.g. Bangalore">
+          </div>
+          <div class="form-group">
+            <label style="font-weight: bold; font-size: 13px;">State</label>
+            <input type="text" id="addr-state" class="form-control" placeholder="e.g. Karnataka">
+          </div>
+          <div class="form-group">
+            <label style="font-weight: bold; font-size: 13px;">Country</label>
+            <input type="text" id="addr-country" class="form-control" placeholder="e.g. India" value="India">
+          </div>
+          <div class="form-group">
+            <label style="font-weight: bold; font-size: 13px;">Pincode</label>
+            <input type="number" id="addr-pincode" class="form-control" placeholder="6-digit PIN">
+          </div>
+          <div class="full-width">
+            <button class="btn" onclick="saveAddress()" style="margin-top: 10px;">Save Address</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="orders-view" class="account-section">
+        <h3 style="font-family: 'Fraunces', serif; margin-bottom: 20px; font-size: 22px;">My Orders</h3>
+        <div id="my-orders-list"></div>
+      </div>
+
+      <div id="settings-view" class="account-section">
+        <h3 style="font-family: 'Fraunces', serif; margin-bottom: 20px; font-size: 22px;">Settings</h3>
+        <div class="account-form-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div>
+              <h4 style="font-family: 'Nunito', sans-serif; font-size: 15px;">Email Notifications</h4>
+              <p style="font-size: 12px; color: var(--text-light);">Receive updates on your cuddles</p>
+            </div>
+            <input type="checkbox" checked style="accent-color: var(--primary-orange); transform: scale(1.5);">
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <h4 style="font-family: 'Nunito', sans-serif; font-size: 15px;">SMS Alerts</h4>
+              <p style="font-size: 12px; color: var(--text-light);">Get delivery updates via SMS</p>
+            </div>
+            <input type="checkbox" style="accent-color: var(--primary-orange); transform: scale(1.5);">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div style="background-color: #fcece5; height: 80px; width: 100%;"></div>
+
+<footer>
+  <div class="footer-col">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Cuddo Logo" class="logo-img">
+    </a>
+    <p style="margin-top: 10px; font-size: 11px;">Handmade woollen toys crafted with love,<br>bringing warmth and joy to every little heart.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Quick Links</h4>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-col">
+    <h4>Support</h4>
+    <a href="#">Shipping info</a>
+    <a href="#">Return & Exchange</a>
+    <a href="#">FAQs</a>
+    <a href="#">Size guide</a>
+  </div>
+  <div class="footer-col">
+    <h4>Stay cozy</h4>
+    <p>Subscribe for cuddles and updates</p>
+    <div class="newsletter-form">
+      <input type="email" id="newsletter-email" placeholder="Your Email">
+      <button onclick="subscribeNewsletter()" style="border-radius: 5px; background: #eb5e28; color: white; border: none; padding: 8px 15px; cursor: pointer;">Join</button>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

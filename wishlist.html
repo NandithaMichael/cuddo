@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cuddo | Wishlist</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadWishlist()">
+
+<header>
+  <a href="index.html" class="logo">
+    <img src="logo.png" alt="Cuddo Logo" class="logo-img">
+  </a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+<div class="nav-icons">
+    <span onclick="toggleSearch()" style="cursor: pointer;">🔍</span>
+    <a href="wishlist.html" style="text-decoration: none; color: inherit;">❤️</a>
+    <a href="cart.html">🛒</a>
+<a href="account.html" style="text-decoration: none; color: inherit;">👤</a>
+  </div>
+  <div id="searchBar" class="search-bar-container">
+  <input type="text" id="searchInput" placeholder="Search for cuddles (e.g. Teddy, Fox)..." onkeyup="handleSearchKey(event)">
+  <button onclick="executeSearch()">Search</button>
+</div>
+</header>
+
+<div style="padding: 40px 5%; min-height: 60vh;">
+  <h2 style="font-size: 32px; margin-bottom: 30px; font-family: 'Fraunces', serif;">Your <span style="color: #eb5e28;">Wishlist</span></h2>
+  
+  <div class="products-grid" id="wishlistItems"></div>
+</div>
+
+<div style="background-color: #fcece5; height: 80px; width: 100%;"></div>
+
+<footer>
+  <div class="footer-col">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Cuddo Logo" class="logo-img">
+    </a>
+    <p style="margin-top: 10px; font-size: 11px;">Handmade woollen toys crafted with love,<br>bringing warmth and joy to every little heart.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Quick Links</h4>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-col">
+    <h4>Support</h4>
+    <a href="#">Shipping info</a>
+    <a href="#">Return & Exchange</a>
+    <a href="#">FAQs</a>
+    <a href="#">Size guide</a>
+  </div>
+  <div class="footer-col">
+    <h4>Stay cozy</h4>
+    <p>Subscribe for cuddles and updates</p>
+    <div class="newsletter-form">
+      <input type="email" id="newsletter-email" placeholder="Your Email">
+      <button onclick="subscribeNewsletter()" style="border-radius: 5px; background: #eb5e28; color: white; border: none; padding: 8px 15px; cursor: pointer;">Join</button>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cuddo | Turning Yarn into Cuddles</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadBestsellers()">
+
+<header>
+  <a href="index.html" class="logo">
+  <img src="logo.png" alt="Cuddo Logo" class="logo-img">
+</a>
+  <nav>
+    <a href="index.html" class="active" style="border-bottom: 2px solid #333; color: #333;">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+
+  </nav>
+  <div class="nav-icons">
+    <span onclick="toggleSearch()" style="cursor: pointer;">🔍</span>
+    <a href="wishlist.html" style="text-decoration: none; color: inherit;">❤️</a>
+    <a href="cart.html">🛒</a>
+<a href="account.html" style="text-decoration: none; color: inherit;">👤</a>
+  </div>
+  <div id="searchBar" class="search-bar-container">
+  <input type="text" id="searchInput" placeholder="Search for cuddles (e.g. Teddy, Fox)..." onkeyup="handleSearchKey(event)">
+  <button onclick="executeSearch()">Search</button>
+</div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Turning Yarn<br>Into <span>Cuddles</span></h1>
+    <p>Each Cuddo toy is hand-knitted with the softest wool, designed to bring warmth, comfort, and endless joy.</p>
+    <a href="shop.html" class="btn">Shop Now →</a>
+    <a href="about.html" class="btn btn-outline" style="border: 1px solid rgba(0,0,0,0.1); margin-left: 15px;">Our Story</a>
+  </div>
+  <div class="hero-image">
+    <div class="circle-bg">
+      <img src="Ellipse 2.png" alt="Cuddo Teddy">
+    </div>
+  </div>
+</section>
+
+<section class="bestsellers">
+  <h2 class="section-title"><center>Our <span style="color: var(--primary-orange);">Bestsellers</span></center></h2>
+  <p class="section-subtitle"><center>Meet our most loved woollen companions, each one unique and ready for cuddles.</center></p>
+  
+  <div class="products-grid" id="bestsellersList">
+    </div>
+  
+  <div style="text-align: center; margin-top: 40px;">
+    <a href="shop.html" class="btn btn-outline" style="background: white; border: 1px solid rgba(0,0,0,0.1);">View all products →</a>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature-item">
+    <span style="font-size: 32px; color: #4facfe;">🧶</span>
+    <h4>100% Handmade</h4>
+    <p>Every stitch with care</p>
+  </div>
+  <div class="feature-item">
+    <span style="font-size: 32px; color: #4facfe;">🛡️</span>
+    <h4>Safe Material</h4>
+    <p>Child-safe & Non-toxic</p>
+  </div>
+  <div class="feature-item">
+    <span style="font-size: 32px; color: #f6d365;">🚚</span>
+    <h4>Free Shipping</h4>
+    <p>On orders above 999</p>
+  </div>
+  <div class="feature-item">
+    <span style="font-size: 32px; color: #43e97b;">🎁</span>
+    <h4>Gift Wrapping</h4>
+    <p>Beautiful presentation</p>
+  </div>
+</section>
+
+<div style="background-color: #fcece5; height: 80px; width: 100%; margin-top: 20px;"></div>
+
+<footer>
+  <div class="footer-col">
+    <a -href="index.html" class="logo">
+  <img src="logo.png" alt="Cuddo Logo" class="logo-img">
+</a>
+    <p style="margin-top: 10px; font-size: 11px;">Handmade woollen toys crafted with love,<br>bringing warmth and joy to every little heart.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Quick Links</h4>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-col">
+    <h4>Support</h4>
+    <a href="#">Shipping info</a>
+    <a href="#">Return & Exchange</a>
+    <a href="#">FAQs</a>
+    <a href="#">Size guide</a>
+  </div>
+  <div class="footer-col">
+    <h4>Stay cozy</h4>
+    <p>Subscribe for cuddles and updates</p>
+    <div class="newsletter-form">
+      <input type="email" id="newsletter-email" placeholder="Your Email">
+      <button onclick="subscribeNewsletter()" style="border-radius: 5px; background: #eb5e28; color: white; border: none; padding: 8px 15px; cursor: pointer;">Join</button>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
